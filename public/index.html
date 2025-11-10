@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* 清除所有默认样式 */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        color: #333;
+      }
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body class="p-4">
+    <div>
+      <button class="bg-blue-500 text-white px-4 py-2 rounded-md">点击</button>
+    </div>
+  </body>
+  <script>
+    const button = document.querySelector('button')
+    button.addEventListener('click', () => {
+      // axios.get('http://localhost:3008/game-manage/1').then((res) => {
+      //   console.log(res)
+      // })
+      axios
+        .post('http://localhost:3008/api/game-manage/list', {
+          page1: 1,
+          pageSize: 10,
+        })
+        .then((res) => {
+          console.log(res)
+        })
+    })
+  </script>
+</html>
